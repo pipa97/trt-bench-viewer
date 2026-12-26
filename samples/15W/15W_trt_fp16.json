@@ -1,0 +1,88 @@
+{
+  "tag": "TRT_FP16_15W",
+  "backend": "trt",
+  "runtime": "TensorRT 10.7.0",
+  "model_path": "/home/jetson/models/coin/best_fp16.engine",
+  "model_size_mb": 8.28,
+  "num_val_images": 136,
+  "load_warmup_ms": 422.8,
+  "vmhwm_mb": 679.7,
+  "sys_delta_mb": 334.7,
+  "latency_ms": {
+    "pre": {
+      "min": 3.15,
+      "mean": 3.81,
+      "p50": 3.75,
+      "p95": 3.88,
+      "max": 13.36
+    },
+    "infer": {
+      "min": 14.83,
+      "mean": 15.01,
+      "p50": 14.98,
+      "p95": 15.23,
+      "max": 15.33
+    },
+    "post": {
+      "min": 1.38,
+      "mean": 2.08,
+      "p50": 2.11,
+      "p95": 2.45,
+      "max": 2.73
+    },
+    "total": {
+      "min": 19.53,
+      "mean": 20.9,
+      "p50": 20.85,
+      "p95": 21.38,
+      "max": 30.32
+    }
+  },
+  "map": {
+    "mAP50": 0.99495,
+    "mAP50_95": 0.99385,
+    "ap50_per_class": {
+      "wujiao": 0.995,
+      "yijiao": 0.99496,
+      "yiyuan": 0.99488
+    },
+    "ap50_95_per_class": {
+      "wujiao": 0.99439,
+      "yijiao": 0.9932,
+      "yiyuan": 0.99396
+    },
+    "gt_counts": {
+      "wujiao": 232,
+      "yijiao": 246,
+      "yiyuan": 163
+    }
+  },
+  "deploy_prf_conf045": {
+    "tp": 638,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.99532,
+    "recall": 0.99532,
+    "f1": 0.99532
+  },
+  "power_mode": "15W",
+  "trtexec": {
+    "qps": 143.208,
+    "lat_mean_ms": 7.46944,
+    "lat_p95_ms": 7.49023,
+    "gpu_mean_ms": 6.9737,
+    "gpu_p95_ms": 6.98975,
+    "ctx_gpu_delta_mib": 9,
+    "ctx_gpu_total_mib": 14
+  },
+  "tegrastats": {
+    "ram_idle_mb": 2292,
+    "ram_peak_mb": 2612,
+    "ram_delta_mb": 320,
+    "vdd_in_mean_w": 11.97,
+    "vdd_in_max_w": 12.18,
+    "vdd_cg_mean_w": 3.27,
+    "gpu_temp_max_c": 49.812,
+    "tj_temp_max_c": 50.406
+  }
+}

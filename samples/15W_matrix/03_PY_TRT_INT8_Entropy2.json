@@ -1,0 +1,89 @@
+{
+  "tag": "PY_TRT_INT8_Entropy2",
+  "backend": "trt",
+  "runtime": "Python TRT 10.7.0 (ctypes)",
+  "model_path": "/home/jetson/models/coin/best_int8_entropy2.engine",
+  "model_size_mb": 5.08,
+  "num_val_images": 136,
+  "load_warmup_ms": 378.3,
+  "vmhwm_mb": 674.2,
+  "sys_delta_mb": 285.1,
+  "latency_ms": {
+    "pre": {
+      "min": 3.19,
+      "mean": 3.94,
+      "p50": 3.93,
+      "p95": 4.09,
+      "max": 14.49
+    },
+    "infer": {
+      "min": 12.47,
+      "mean": 12.63,
+      "p50": 12.62,
+      "p95": 12.77,
+      "max": 13.03
+    },
+    "post": {
+      "min": 0.86,
+      "mean": 2.18,
+      "p50": 2.23,
+      "p95": 2.61,
+      "max": 2.93
+    },
+    "total": {
+      "min": 16.65,
+      "mean": 18.74,
+      "p50": 18.69,
+      "p95": 19.33,
+      "max": 29.43
+    }
+  },
+  "map": {
+    "mAP50": 0.99476,
+    "mAP50_95": 0.99188,
+    "ap50_per_class": {
+      "wujiao": 0.99496,
+      "yijiao": 0.99476,
+      "yiyuan": 0.99457
+    },
+    "ap50_95_per_class": {
+      "wujiao": 0.9934,
+      "yijiao": 0.99006,
+      "yiyuan": 0.99219
+    },
+    "gt_counts": {
+      "wujiao": 232,
+      "yijiao": 246,
+      "yiyuan": 163
+    }
+  },
+  "deploy_prf_conf045": {
+    "tp": 634,
+    "fp": 5,
+    "fn": 7,
+    "precision": 0.99218,
+    "recall": 0.98908,
+    "f1": 0.99063
+  },
+  "power_mode": "15W",
+  "trtexec": {
+    "qps": 175.672,
+    "lat_mean_ms": 6.08883,
+    "lat_p95_ms": 6.11182,
+    "gpu_mean_ms": 5.6847,
+    "gpu_p95_ms": 5.70312,
+    "ctx_gpu_delta_mib": 8,
+    "ctx_gpu_total_mib": 10,
+    "engine_size_mib": 5.0
+  },
+  "tegrastats": {
+    "ram_idle_mb": 2288,
+    "ram_peak_mb": 2550,
+    "ram_delta_mb": 262,
+    "vdd_in_mean_w": 10.66,
+    "vdd_in_max_w": 10.81,
+    "vdd_cg_mean_w": 2.72,
+    "gpu_temp_max_c": 49.906,
+    "tj_temp_max_c": 50.812
+  }
+}

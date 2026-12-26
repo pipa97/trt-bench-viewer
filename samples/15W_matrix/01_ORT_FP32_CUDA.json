@@ -1,0 +1,69 @@
+{
+  "tag": "ORT_FP32_CUDA",
+  "backend": "ort",
+  "runtime": "ORT 1.20.0 (CUDAExecutionProvider)",
+  "model_path": "/home/jetson/models/coin/best.onnx",
+  "model_size_mb": 10.09,
+  "num_val_images": 136,
+  "load_warmup_ms": 1308.7,
+  "vmhwm_mb": 917.4,
+  "sys_delta_mb": 564.3,
+  "latency_ms": {
+    "pre": {
+      "min": 2.96,
+      "mean": 3.39,
+      "p50": 3.14,
+      "p95": 3.78,
+      "max": 16.38
+    },
+    "infer": {
+      "min": 21.72,
+      "mean": 23.97,
+      "p50": 22.12,
+      "p95": 30.61,
+      "max": 30.87
+    },
+    "post": {
+      "min": 1.37,
+      "mean": 1.79,
+      "p50": 1.74,
+      "p95": 2.24,
+      "max": 2.53
+    },
+    "total": {
+      "min": 26.27,
+      "mean": 29.15,
+      "p50": 27.05,
+      "p95": 36.74,
+      "max": 48.77
+    }
+  },
+  "map": {
+    "mAP50": 0.99495,
+    "mAP50_95": 0.99391,
+    "ap50_per_class": {
+      "wujiao": 0.995,
+      "yijiao": 0.99496,
+      "yiyuan": 0.99488
+    },
+    "ap50_95_per_class": {
+      "wujiao": 0.9944,
+      "yijiao": 0.99337,
+      "yiyuan": 0.99397
+    },
+    "gt_counts": {
+      "wujiao": 232,
+      "yijiao": 246,
+      "yiyuan": 163
+    }
+  },
+  "deploy_prf_conf045": {
+    "tp": 638,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.99532,
+    "recall": 0.99532,
+    "f1": 0.99532
+  },
+  "power_mode": "15W"
+}

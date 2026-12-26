@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>trt-bench-viewer · 推理遥测对比</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <input id="file-input" type="file" accept=".json,.csv" multiple class="hidden" />
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <path d="M14 17.5h7"></path>
+            <path d="M17.5 14v7"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>trt-bench-viewer</h1>
+          <span class="brand-sub">Edge Inference Telemetry</span>
+        </div>
+        <span id="status-badge" class="status-pill hidden">0 runs</span>
+      </div>
+      <div class="toolbar">
+        <select id="demo-switcher" class="demo-select hidden" aria-label="切换示例数据">
+          <option value="">切换示例</option>
+          <option value="matrix15w">15W 全栈矩阵</option>
+          <option value="dualpower">双功耗档 (15W / MAXN)</option>
+        </select>
+        <button id="import-more-btn" class="btn-primary hidden" type="button" title="导入或追加 JSON / CSV 文件">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="M5 12h14"></path>
+          </svg>
+          <span>导入</span>
+        </button>
+        <button id="copy-md-btn" class="hidden" type="button" title="复制 Markdown 报告">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>复制 Markdown</span>
+        </button>
+        <button id="export-csv-btn" class="hidden" type="button" title="导出当前筛选数据的 CSV">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>导出 CSV</span>
+        </button>
+        <button id="clear-btn" class="btn-ghost btn-danger hidden" type="button" title="清空全部已导入数据">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+          </svg>
+          <span>清空</span>
+        </button>
+        <button id="theme-btn" class="btn-ghost btn-icon" type="button" title="切换浅色模式" aria-label="切换浅色模式">
+          <svg class="icon-svg theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-svg theme-icon-moon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Empty State -->
+    <section id="empty-stage" class="empty-stage">
+      <div id="dropzone" class="dropzone">
+        <div class="dropzone-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <div class="title">拖入 JSON 或 CSV 基准文件</div>
+        <div class="sub">
+          浏览器本地解析，无数据上传。支持 <span class="mono">eval_trt_benchmark.py</span> 与 <span class="mono">parse_trtexec.py</span> 输出的多功耗档或多运行时结果。
+        </div>
+        <div class="drop-actions">
+          <button type="button" id="pick-btn" class="btn-primary">选择文件</button>
+          <button type="button" id="demo-matrix-btn">15W 全栈矩阵示例</button>
+          <button type="button" id="demo-btn">双功耗档示例</button>
+        </div>
+        <div class="drop-meta mono">
+          <span>Jetson Orin Nano 8GB</span>
+          <span>ORT FP32 / PY TRT / C++ TRT / NoDNN</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loaded Dashboard -->
+    <section id="dashboard" class="hidden">
+      <!-- Command Bar + Collapsible Weight Drawer -->
+      <div class="command-bar">
+        <div class="command-row">
+          <div class="cmd-left">
+            <span class="cmd-label">偏好</span>
+            <div class="segmented" id="preset-group" role="group" aria-label="评估偏好">
+              <button data-preset="balanced" class="preset-btn active nv-active" type="button">均衡</button>
+              <button data-preset="speed" class="preset-btn" type="button">速度优先</button>
+              <button data-preset="accuracy" class="preset-btn" type="button">精度优先</button>
+              <button data-preset="eco" class="preset-btn" type="button">省电优先</button>
+            </div>
+            <button id="weight-toggle-btn" class="weight-toggle" type="button" aria-expanded="false">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="1" y1="14" x2="7" y2="14"></line>
+                <line x1="9" y1="8" x2="15" y2="8"></line>
+                <line x1="17" y1="16" x2="23" y2="16"></line>
+              </svg>
+              <span>微调权重</span>
+              <span class="caret" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+          </div>
+          <div class="cmd-right">
+            <span class="cmd-label">功耗档</span>
+            <div class="segmented" id="power-segmented" role="group" aria-label="功耗档筛选"></div>
+            <div class="baseline-wrap">
+              <span class="cmd-label">对比基准</span>
+              <select id="baseline-select" aria-label="对比基准"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsed by default -->
+        <div id="weights-drawer" class="weights-drawer hidden">
+          <div class="sliders-grid">
+            <div class="slider-item">
+              <label for="w-acc"><span>精度</span><span class="w-val" id="w-acc-val">35</span></label>
+              <input id="w-acc" class="telemetry-range" type="range" min="0" max="100" value="35" />
+            </div>
+            <div class="slider-item">
+              <label for="w-lat"><span>延迟</span><span class="w-val" id="w-lat-val">30</span></label>
+              <input id="w-lat" class="telemetry-range" type="range" min="0" max="100" value="30" />
+            </div>
+            <div class="slider-item">
+              <label for="w-mem"><span>内存</span><span class="w-val" id="w-mem-val">15</span></label>
+              <input id="w-mem" class="telemetry-range" type="range" min="0" max="100" value="15" />
+            </div>
+            <div class="slider-item">
+              <label for="w-pwr"><span>功耗</span><span class="w-val" id="w-pwr-val">10</span></label>
+              <input id="w-pwr" class="telemetry-range" type="range" min="0" max="100" value="10" />
+            </div>
+            <div class="slider-item">
+              <label for="w-size"><span>模型体积</span><span class="w-val" id="w-size-val">10</span></label>
+              <input id="w-size" class="telemetry-range" type="range" min="0" max="100" value="10" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Winner Summary -->
+      <div id="winner-banner" class="winner-card"></div>
+
+      <!-- Dual Primary Charts -->
+      <div class="charts-grid">
+        <div class="card chart-card">
+          <div class="card-head">
+            <div class="card-title">
+              <span>帕累托前沿</span>
+            </div>
+            <div class="card-controls">
+              <label>X <select id="scatter-x"></select></label>
+              <label>Y <select id="scatter-y"></select></label>
+              <label>气泡 <select id="scatter-size">
+                <option value="size_mb">模型体积</option>
+                <option value="ram_delta_mb">RAM 增量</option>
+                <option value="none">固定半径</option>
+              </select></label>
+            </div>
+          </div>
+          <div id="scatter" class="scatter-wrap"></div>
+          <div class="chart-footer">
+            <div id="scatter-legend" class="legend-inline"></div>
+            <div id="scatter-meta-hint" class="meta-hint"></div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-head">
+            <div class="card-title">
+              <span>指标拆解</span>
+            </div>
+            <div class="tab-strip" id="right-tabs" role="tablist">
+              <button class="tab-btn active" data-tab="breakdown" role="tab" aria-selected="true" type="button">耗时拆解</button>
+              <button class="tab-btn" data-tab="delta" role="tab" aria-selected="false" type="button">基线对比</button>
+              <button class="tab-btn" data-tab="score" role="tab" aria-selected="false" type="button">综合得分</button>
+            </div>
+          </div>
+          <div id="right-panel" class="right-panel-body"></div>
+        </div>
+      </div>
+
+      <!-- Insights Strip -->
+      <div id="insights-strip" class="insights-grid hidden"></div>
+
+      <!-- Full Data Table -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <span>遥测明细</span>
+          </div>
+          <span id="row-count" class="meta-hint"></span>
+        </div>
+        <div class="table-wrap">
+          <table id="data-table"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Drag & Drop Overlay -->
+  <div id="drag-overlay" class="drag-overlay hidden" aria-hidden="true">
+    <div class="drag-overlay-box">
+      <div class="t1">释放文件以导入数据</div>
+      <div class="t2">同名同功耗档自动覆盖，其余追加至当前对比视图</div>
+    </div>
+  </div>
+
+  <!-- Shared Floating Tooltip & Toast -->
+  <div id="tooltip" class="tooltip" role="tooltip"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./src/config.js"></script>
+  <script src="./src/parser.js"></script>
+  <script src="./src/analytics.js"></script>
+  <script src="./src/charts.js"></script>
+  <script src="./src/app.js"></script>
+</body>
+</html>
