@@ -3,6 +3,8 @@
 零依赖、纯静态、浏览器本地运行的 **TensorRT / ONNX Runtime 推理引擎硬件遥测对比可视化工具**。
 所有 JSON / CSV 解析与图表计算均在用户本地浏览器内存完成，**不上传任何数据到服务器**；支持直接部署到 **GitHub Pages** 在线即用。目前仅在 Jetson Orin Nano 端实测过，其他平台暂未验证。
 
+**在线使用（点击即用）：** https://pipa97.github.io/trt-bench-viewer/
+
 ## 核心特性
 
 - **克制的英伟达黑绿界面**：纯中性炭黑底色搭配 NVIDIA Green 单主色，支持深色 / 浅色模式切换，全部指标数字采用等宽数字（`tabular-nums`）对齐。
